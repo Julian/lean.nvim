@@ -78,12 +78,14 @@ local function on_publish_diagnostics(_, result, ctx)
       local succeeded = pcall(function()
         if markers.unsolved ~= '' and diagnostic.is_unsolved_goals(each) then
           table.insert(unsolved, std.position_to_byte0(range['end'], buffer.bufnr))
-        elseif markers.accomplished ~= '' and diagnostic.is_goals_accomplished(each) then
+        elseif diagnostic.is_goals_accomplished(each) then
           local start_row, start_col, end_row, end_col = diagnostic.byterange_of(buffer.bufnr, each)
-          buffer:set_extmark(lsp.goals_ns, start_row, start_col, {
-            sign_text = markers.accomplished,
-            sign_hl_group = 'leanGoalsAccomplishedSign',
-          })
+          if markers.accomplished ~= '' then
+            buffer:set_extmark(lsp.goals_ns, start_row, start_col, {
+              sign_text = markers.accomplished,
+              sign_hl_group = 'leanGoalsAccomplishedSign',
+            })
+          end
           buffer:set_extmark(lsp.goals_ns, start_row, start_col, {
             end_row = end_row,
             end_col = end_col,
