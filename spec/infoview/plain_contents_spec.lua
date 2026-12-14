@@ -176,6 +176,22 @@ describe('plain infoviews', function()
     end)
   )
 
+  it(
+    'shows goals accomplished when accomplished goal marker is empty string',
+    helpers.clean_buffer([[example : 1 = 1 := rfl]], function()
+      local prior_config = vim.g.lean_config
+      vim.g.lean_config =
+        vim.tbl_deep_extend('force', prior_config or {}, { goal_markers = { accomplished = '' } })
+      assert.infoview_contents_at({ 1, 20 }).are [[
+        Goals accomplished 🎉
+
+        ▼ expected type (1:20-1:23)
+        ⊢ 1 = 1
+      ]]
+      vim.g.lean_config = prior_config
+    end)
+  )
+
   describe(
     'diagnostics',
     helpers.with_shared_header('import Lean', function(with_lean)
