@@ -41,4 +41,23 @@ describe('syntax', function()
       )
     )
   end)
+
+  describe('stop', function()
+    it(
+      'is highlighted only as a tactic',
+      clean_buffer(
+        [[
+        example : True := by stop
+        def f (start stop : Nat) := stop
+      ]],
+        function()
+          local syn1 = vim.fn.synID(1, 22, true)
+          assert.are.equal('leanSorry', vim.fn.synIDattr(syn1, 'name'))
+
+          local syn2 = vim.fn.synID(2, 29, true)
+          assert.are_not.equal('leanSorry', vim.fn.synIDattr(syn2, 'name'))
+        end
+      )
+    )
+  end)
 end)
