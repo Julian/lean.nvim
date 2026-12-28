@@ -95,7 +95,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Upload to LuaRocks
-        uses: nvim-neorocks/luarocks-tag-release@bf488947238f327fbb3eb1609641d18e2e1b486b
+        uses: nvim-neorocks/luarocks-tag-release@2287730c5f3d21d27b8b0a3ce88afe93d41a4978
         env:
           LUAROCKS_API_KEY: ${{ secrets.LUAROCKS_API_KEY }}
       - name: Create a GitHub Release
